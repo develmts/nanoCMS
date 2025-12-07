@@ -1,0 +1,32 @@
+// .devcontainer/devcontainer.json
+{
+  "name": "nanoCMS-dev",
+  "dockerFile": "Dockerfile.dev",
+  "context": "..",
+  "workspaceFolder": "/workspace",
+
+  // Usuari: per simplicitat fem servir root (permet evitar problemes de permisos)
+  "remoteUser": "root",
+
+  // Comanda que s'executa un cop creat el container
+  "postCreateCommand": [
+    "go mod tidy"
+  ],
+
+  // Extensions de VS Code que es recomanen dins del container
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go"
+      ]
+    }
+  },
+
+  // Si vols exposejar el port HTTP del nanoCMS
+  "forwardPorts": [8080],
+
+  // Opcional: variables d'entorn per a dev
+  "containerEnv": {
+    "NANOCMS_ENV": "development"
+  }
+}

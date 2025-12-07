@@ -1,0 +1,16 @@
+# .devcontainer/Dockerfile.dev
+FROM golang:1.23-bullseye
+
+# Eines útils de dev (opcionales, però van bé)
+RUN apt-get update && apt-get install -y \
+    git curl bash make \
+  && rm -rf /var/lib/apt/lists/*
+
+# Hot reload: air (pots canviar-ho per CompileDaemon o el que prefereixis)
+RUN go install github.com/cosmtrek/air@latest
+
+# Directori de treball: VS Code muntarà aquí el codi
+WORKDIR /workspace
+
+# Afegim el GOPATH/bin al PATH perquè 'air' estigui disponible
+ENV PATH="/root/go/bin:${PATH}"
